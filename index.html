@@ -1,0 +1,1811 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Hernandez HR | Premium Mobile Automotive &amp; Commercial Detailing</title>
+  <style>
+    /* =========================================
+       CSS CUSTOM PROPERTIES & THEME VARIABLES
+       ========================================= */
+    :root {
+      --bg-primary: #FFFFFF;
+      --bg-secondary: #F4F5F7;
+      --bg-card: #FFFFFF;
+      --bg-header: rgba(255, 255, 255, 0.92);
+      --text-primary: #111215;
+      --text-secondary: #4B5563;
+      --text-muted: #6B7280;
+      --border-color: #E2E5E9;
+      --accent-red: #C8102E;
+      --accent-red-hover: #A30C24;
+      --accent-red-glow: rgba(200, 16, 46, 0.14);
+      --accent-green: #006341;
+      --logo-stroke: #111215;
+      --logo-ribbon: #FFFFFF;
+      --logo-text-stroke: #111215;
+      --shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.05);
+      --shadow-md: 0 12px 30px rgba(0, 0, 0, 0.08);
+      --shadow-lg: 0 20px 50px rgba(0, 0, 0, 0.12);
+      --carbon-pattern: radial-gradient(rgba(0, 0, 0, 0.04) 1px, transparent 1px);
+      --transition-speed: 0.28s;
+      --radius-sm: 6px;
+      --radius-md: 12px;
+      --radius-lg: 18px;
+    }
+
+    [data-theme="dark"] {
+      --bg-primary: #0D0D0F;
+      --bg-secondary: #141418;
+      --bg-card: #1A1B20;
+      --bg-header: rgba(13, 13, 15, 0.92);
+      --text-primary: #F8F9FA;
+      --text-secondary: #C5C8D0;
+      --text-muted: #8E93A0;
+      --border-color: #2A2C34;
+      --accent-red: #E01E37;
+      --accent-red-hover: #FF2E49;
+      --accent-red-glow: rgba(224, 30, 55, 0.22);
+      --accent-green: #007A50;
+      --logo-stroke: #FFFFFF;
+      --logo-ribbon: #FFFFFF;
+      --logo-text-stroke: #FFFFFF;
+      --shadow-sm: 0 2px 10px rgba(0, 0, 0, 0.35);
+      --shadow-md: 0 12px 32px rgba(0, 0, 0, 0.45);
+      --shadow-lg: 0 24px 60px rgba(0, 0, 0, 0.6);
+      --carbon-pattern: radial-gradient(rgba(255, 255, 255, 0.045) 1px, transparent 1px);
+    }
+
+    /* =========================================
+       RESET & BASE STYLES
+       ========================================= */
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      font-size: 16px;
+    }
+
+    body {
+      font-family: "Inter", "Segoe UI", -apple-system, BlinkMacSystemFont, Roboto, Helvetica, Arial, sans-serif;
+      background-color: var(--bg-primary);
+      color: var(--text-primary);
+      line-height: 1.6;
+      transition: background-color var(--transition-speed) ease, color var(--transition-speed) ease;
+      overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    button, input, select, textarea {
+      font-family: inherit;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 1.25rem;
+    }
+
+    /* =========================================
+       STICKY HEADER
+       ========================================= */
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+      background-color: var(--bg-header);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border-color);
+      transition: background-color var(--transition-speed) ease, border-color var(--transition-speed) ease;
+    }
+
+    .header-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      min-height: 76px;
+      padding: 0.5rem 0;
+    }
+
+    .brand-link {
+      display: flex;
+      align-items: center;
+      gap: 0.65rem;
+      flex-shrink: 0;
+    }
+
+    .logo-img {
+      display: block;
+      object-fit: contain;
+      background-color: #FFFFFF;
+      border-radius: var(--radius-sm);
+      transition: padding var(--transition-speed) ease, box-shadow var(--transition-speed) ease;
+    }
+
+    .header-logo-img {
+      width: 48px;
+      height: 48px;
+      padding: 2px;
+      border: 1px solid var(--border-color);
+    }
+
+    [data-theme="dark"] .header-logo-img {
+      padding: 3px;
+      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.45);
+    }
+
+    .brand-wordmark {
+      display: flex;
+      flex-direction: column;
+      line-height: 1.05;
+    }
+
+    .brand-wordmark .top {
+      font-weight: 900;
+      font-size: 1.05rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--text-primary);
+    }
+
+    .brand-wordmark .sub {
+      font-size: 0.66rem;
+      font-weight: 700;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--accent-red);
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 1.75rem;
+    }
+
+    .nav-links a {
+      font-size: 0.875rem;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--text-secondary);
+      transition: color 0.2s ease;
+      position: relative;
+      padding: 0.25rem 0;
+    }
+
+    .nav-links a::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      bottom: 0;
+      width: 0;
+      height: 2px;
+      background-color: var(--accent-red);
+      transition: width 0.25s ease;
+    }
+
+    .nav-links a:hover {
+      color: var(--text-primary);
+    }
+
+    .nav-links a:hover::after {
+      width: 100%;
+    }
+
+    .header-controls {
+      display: flex;
+      align-items: center;
+      gap: 0.55rem;
+      flex-shrink: 0;
+    }
+
+    .control-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.35rem;
+      height: 38px;
+      padding: 0 0.8rem;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border-color);
+      background-color: var(--bg-card);
+      color: var(--text-primary);
+      font-size: 0.8rem;
+      font-weight: 800;
+      letter-spacing: 0.05em;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .control-btn:hover {
+      border-color: var(--accent-red);
+      color: var(--accent-red);
+      transform: translateY(-1px);
+    }
+
+    .control-btn svg {
+      width: 16px;
+      height: 16px;
+      stroke: currentColor;
+    }
+
+    .header-call-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      height: 38px;
+      padding: 0 1rem;
+      border-radius: var(--radius-sm);
+      background-color: var(--accent-red);
+      color: #FFFFFF;
+      font-size: 0.82rem;
+      font-weight: 800;
+      letter-spacing: 0.04em;
+      transition: background-color 0.2s ease, transform 0.2s ease, box-shadow 0.2s ease;
+      white-space: nowrap;
+    }
+
+    .header-call-btn:hover {
+      background-color: var(--accent-red-hover);
+      transform: translateY(-1px);
+      box-shadow: 0 6px 18px var(--accent-red-glow);
+    }
+
+    .header-call-btn svg {
+      width: 15px;
+      height: 15px;
+    }
+
+    /* =========================================
+       HERO SECTION
+       ========================================= */
+    .hero {
+      position: relative;
+      padding: 4.5rem 0 4rem;
+      background-color: var(--bg-primary);
+      background-image: var(--carbon-pattern);
+      background-size: 16px 16px;
+      overflow: hidden;
+      border-bottom: 1px solid var(--border-color);
+    }
+
+    .hero::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      right: 0;
+      width: 45%;
+      height: 100%;
+      background: linear-gradient(135deg, transparent 0%, var(--accent-red-glow) 100%);
+      clip-path: polygon(28% 0, 100% 0, 100% 100%, 0% 100%);
+      pointer-events: none;
+    }
+
+    .hero-grid {
+      position: relative;
+      z-index: 1;
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      align-items: center;
+      gap: 3rem;
+    }
+
+    .hero-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      padding: 0.4rem 0.9rem;
+      border-radius: 999px;
+      background-color: var(--bg-secondary);
+      border: 1px solid var(--border-color);
+      border-left: 4px solid var(--accent-red);
+      font-size: 0.78rem;
+      font-weight: 800;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--text-primary);
+      margin-bottom: 1.25rem;
+    }
+
+    .hero-badge .dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background-color: var(--accent-red);
+      box-shadow: 0 0 0 3px var(--accent-red-glow);
+    }
+
+    .hero-title {
+      font-size: clamp(2.25rem, 4.8vw, 3.85rem);
+      font-weight: 900;
+      line-height: 1.06;
+      letter-spacing: -0.025em;
+      text-transform: uppercase;
+      margin-bottom: 1.1rem;
+      color: var(--text-primary);
+    }
+
+    .hero-title .accent {
+      color: var(--accent-red);
+    }
+
+    .hero-subtitle {
+      font-size: 1.1rem;
+      color: var(--text-secondary);
+      max-width: 580px;
+      margin-bottom: 1.5rem;
+    }
+
+    .hero-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.6rem;
+      margin-bottom: 2rem;
+    }
+
+    .hero-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      padding: 0.42rem 0.85rem;
+      border-radius: var(--radius-sm);
+      background-color: var(--bg-card);
+      border: 1px solid var(--border-color);
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: var(--text-primary);
+      box-shadow: var(--shadow-sm);
+    }
+
+    .hero-pill svg {
+      width: 14px;
+      height: 14px;
+      color: var(--accent-red);
+    }
+
+    .hero-ctas {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.9rem;
+    }
+
+    .btn-primary {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.55rem;
+      padding: 0.95rem 1.75rem;
+      border-radius: var(--radius-sm);
+      background-color: var(--accent-red);
+      color: #FFFFFF;
+      font-size: 0.95rem;
+      font-weight: 800;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      border: 2px solid var(--accent-red);
+      cursor: pointer;
+      transition: all 0.22s ease;
+    }
+
+    .btn-primary:hover {
+      background-color: var(--accent-red-hover);
+      border-color: var(--accent-red-hover);
+      transform: translateY(-2px);
+      box-shadow: 0 10px 24px var(--accent-red-glow);
+    }
+
+    .btn-secondary {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.55rem;
+      padding: 0.95rem 1.75rem;
+      border-radius: var(--radius-sm);
+      background-color: var(--bg-card);
+      color: var(--text-primary);
+      font-size: 0.95rem;
+      font-weight: 800;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      border: 2px solid var(--border-color);
+      cursor: pointer;
+      transition: all 0.22s ease;
+    }
+
+    .btn-secondary:hover {
+      border-color: var(--accent-red);
+      color: var(--accent-red);
+      transform: translateY(-2px);
+    }
+
+    .hero-logo-card {
+      background-color: var(--bg-card);
+      border: 1px solid var(--border-color);
+      border-top: 4px solid var(--accent-red);
+      border-radius: var(--radius-lg);
+      padding: 2.5rem 2rem;
+      box-shadow: var(--shadow-lg);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      transition: transform 0.3s ease, background-color var(--transition-speed) ease;
+    }
+
+    .hero-logo-card:hover {
+      transform: translateY(-4px);
+    }
+
+    .hero-logo-wrap {
+      width: 100%;
+      max-width: 340px;
+      background-color: #FFFFFF;
+      border-radius: var(--radius-md);
+      padding: 0.75rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: box-shadow var(--transition-speed) ease, border-color var(--transition-speed) ease;
+    }
+
+    [data-theme="dark"] .hero-logo-wrap {
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+    }
+
+    .hero-logo-img {
+      width: 100%;
+      height: auto;
+      border-radius: var(--radius-sm);
+    }
+
+    .hero-logo-caption {
+      margin-top: 1.25rem;
+      padding-top: 1rem;
+      width: 100%;
+      border-top: 1px solid var(--border-color);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 0.75rem;
+      font-size: 0.8rem;
+      font-weight: 800;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+    }
+
+    .hero-logo-caption .phone {
+      color: var(--accent-red);
+    }
+
+    /* =========================================
+       VEHICLES & FLEET STRIP
+       ========================================= */
+    .fleet-strip {
+      background-color: var(--bg-secondary);
+      border-bottom: 1px solid var(--border-color);
+      padding: 2.5rem 0;
+    }
+
+    .fleet-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1.5rem;
+    }
+
+    .fleet-item {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      background-color: var(--bg-card);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-md);
+      padding: 1.25rem 1.35rem;
+      box-shadow: var(--shadow-sm);
+      transition: border-color 0.25s ease, transform 0.25s ease;
+    }
+
+    .fleet-item:hover {
+      border-color: var(--accent-red);
+      transform: translateY(-3px);
+    }
+
+    .fleet-icon {
+      width: 52px;
+      height: 52px;
+      border-radius: var(--radius-sm);
+      background-color: var(--accent-red-glow);
+      color: var(--accent-red);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .fleet-icon svg {
+      width: 30px;
+      height: 30px;
+    }
+
+    .fleet-info h3 {
+      font-size: 1rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+      margin-bottom: 0.15rem;
+    }
+
+    .fleet-info p {
+      font-size: 0.86rem;
+      color: var(--text-secondary);
+      line-height: 1.4;
+    }
+
+    /* =========================================
+       SECTION HEADERS
+       ========================================= */
+    .section {
+      padding: 4.5rem 0;
+    }
+
+    .section-header {
+      text-align: center;
+      max-width: 700px;
+      margin: 0 auto 3rem;
+    }
+
+    .section-eyebrow {
+      display: inline-block;
+      font-size: 0.78rem;
+      font-weight: 800;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--accent-red);
+      margin-bottom: 0.6rem;
+    }
+
+    .section-title {
+      font-size: clamp(1.85rem, 3.2vw, 2.55rem);
+      font-weight: 900;
+      letter-spacing: -0.02em;
+      text-transform: uppercase;
+      margin-bottom: 0.75rem;
+      color: var(--text-primary);
+    }
+
+    .section-desc {
+      font-size: 1rem;
+      color: var(--text-secondary);
+    }
+
+    .red-divider {
+      width: 56px;
+      height: 4px;
+      background-color: var(--accent-red);
+      margin: 1rem auto 0;
+      border-radius: 2px;
+    }
+
+    /* =========================================
+       SERVICES GRID
+       ========================================= */
+    .services-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 1.35rem;
+    }
+
+    .service-card {
+      background-color: var(--bg-card);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-md);
+      padding: 1.65rem 1.4rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.85rem;
+      box-shadow: var(--shadow-sm);
+      position: relative;
+      overflow: hidden;
+      transition: transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
+    }
+
+    .service-card::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 3px;
+      background-color: var(--accent-red);
+      transform: scaleX(0);
+      transform-origin: left;
+      transition: transform 0.3s ease;
+    }
+
+    .service-card:hover {
+      transform: translateY(-5px);
+      border-color: var(--accent-red);
+      box-shadow: var(--shadow-md);
+    }
+
+    .service-card:hover::before {
+      transform: scaleX(1);
+    }
+
+    .service-icon {
+      width: 46px;
+      height: 46px;
+      border-radius: var(--radius-sm);
+      background-color: var(--bg-secondary);
+      border: 1px solid var(--border-color);
+      color: var(--accent-red);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: background-color 0.25s ease, color 0.25s ease;
+    }
+
+    .service-card:hover .service-icon {
+      background-color: var(--accent-red);
+      color: #FFFFFF;
+      border-color: var(--accent-red);
+    }
+
+    .service-icon svg {
+      width: 24px;
+      height: 24px;
+    }
+
+    .service-card h3 {
+      font-size: 1.05rem;
+      font-weight: 800;
+      line-height: 1.3;
+      color: var(--text-primary);
+    }
+
+    .service-card p {
+      font-size: 0.9rem;
+      color: var(--text-secondary);
+      line-height: 1.5;
+    }
+
+    /* =========================================
+       SERVICE AREA BANNER
+       ========================================= */
+    .area-banner {
+      background-color: var(--bg-secondary);
+      border-top: 1px solid var(--border-color);
+      border-bottom: 1px solid var(--border-color);
+      padding: 3.5rem 0;
+    }
+
+    .area-box {
+      background-color: var(--bg-card);
+      border: 1px solid var(--border-color);
+      border-left: 6px solid var(--accent-red);
+      border-radius: var(--radius-md);
+      padding: 2.25rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 2rem;
+      box-shadow: var(--shadow-md);
+    }
+
+    .area-content h2 {
+      font-size: 1.65rem;
+      font-weight: 900;
+      text-transform: uppercase;
+      margin-bottom: 0.5rem;
+    }
+
+    .area-content p {
+      color: var(--text-secondary);
+      max-width: 660px;
+      font-size: 0.98rem;
+    }
+
+    .area-badge-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.65rem;
+      flex-shrink: 0;
+    }
+
+    .area-tag {
+      padding: 0.6rem 1.1rem;
+      border-radius: var(--radius-sm);
+      background-color: var(--accent-red-glow);
+      color: var(--accent-red);
+      border: 1px solid var(--accent-red);
+      font-size: 0.85rem;
+      font-weight: 800;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      white-space: nowrap;
+    }
+
+    /* =========================================
+       TEXT / QUOTE FORM SECTION
+       ========================================= */
+    .contact-grid {
+      display: grid;
+      grid-template-columns: 0.85fr 1.15fr;
+      gap: 2.5rem;
+      align-items: start;
+    }
+
+    .contact-info-card {
+      background-color: var(--bg-card);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-lg);
+      padding: 2.25rem;
+      box-shadow: var(--shadow-md);
+    }
+
+    .contact-info-card h3 {
+      font-size: 1.35rem;
+      font-weight: 900;
+      text-transform: uppercase;
+      margin-bottom: 0.75rem;
+    }
+
+    .contact-info-card p {
+      color: var(--text-secondary);
+      margin-bottom: 1.5rem;
+      font-size: 0.95rem;
+    }
+
+    .direct-action-box {
+      background-color: var(--bg-secondary);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-md);
+      padding: 1.25rem;
+      margin-bottom: 1.25rem;
+    }
+
+    .direct-label {
+      font-size: 0.75rem;
+      font-weight: 800;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+      margin-bottom: 0.3rem;
+    }
+
+    .direct-phone {
+      font-size: 1.75rem;
+      font-weight: 900;
+      color: var(--accent-red);
+      letter-spacing: 0.03em;
+      display: block;
+      margin-bottom: 0.85rem;
+    }
+
+    .direct-phone:hover {
+      text-decoration: underline;
+    }
+
+    .direct-btns {
+      display: flex;
+      flex-direction: column;
+      gap: 0.65rem;
+    }
+
+    .note-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 0.6rem;
+      font-size: 0.88rem;
+      color: var(--text-secondary);
+    }
+
+    .note-list li {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .note-list svg {
+      width: 16px;
+      height: 16px;
+      color: var(--accent-red);
+      flex-shrink: 0;
+    }
+
+    .form-card {
+      background-color: var(--bg-card);
+      border: 1px solid var(--border-color);
+      border-top: 4px solid var(--accent-red);
+      border-radius: var(--radius-lg);
+      padding: 2.25rem;
+      box-shadow: var(--shadow-md);
+    }
+
+    .form-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1.15rem;
+    }
+
+    .form-group {
+      display: flex;
+      flex-direction: column;
+      gap: 0.45rem;
+    }
+
+    .form-group.full {
+      grid-column: 1 / -1;
+    }
+
+    .form-group label {
+      font-size: 0.8rem;
+      font-weight: 800;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--text-primary);
+    }
+
+    .form-control {
+      width: 100%;
+      padding: 0.82rem 0.95rem;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border-color);
+      background-color: var(--bg-primary);
+      color: var(--text-primary);
+      font-size: 0.95rem;
+      transition: border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .form-control:focus {
+      outline: none;
+      border-color: var(--accent-red);
+      box-shadow: 0 0 0 3px var(--accent-red-glow);
+    }
+
+    textarea.form-control {
+      resize: vertical;
+      min-height: 110px;
+    }
+
+    .form-actions {
+      margin-top: 1.35rem;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.85rem;
+      align-items: center;
+    }
+
+    .form-hint {
+      margin-top: 0.85rem;
+      font-size: 0.82rem;
+      color: var(--text-muted);
+    }
+
+    .sms-preview {
+      display: none;
+      margin-top: 1.15rem;
+      padding: 1rem 1.15rem;
+      border-radius: var(--radius-sm);
+      background-color: var(--bg-secondary);
+      border: 1px solid var(--accent-red);
+      font-size: 0.88rem;
+      color: var(--text-primary);
+    }
+
+    .sms-preview.visible {
+      display: block;
+    }
+
+    .sms-preview strong {
+      color: var(--accent-red);
+      display: block;
+      margin-bottom: 0.35rem;
+    }
+
+    .sms-preview pre {
+      white-space: pre-wrap;
+      font-family: inherit;
+      color: var(--text-secondary);
+      margin-bottom: 0.75rem;
+    }
+
+    /* =========================================
+       FOOTER
+       ========================================= */
+    .site-footer {
+      background-color: var(--bg-secondary);
+      border-top: 1px solid var(--border-color);
+      padding: 2.75rem 0 2rem;
+    }
+
+    .footer-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 1.5rem;
+      padding-bottom: 1.75rem;
+      border-bottom: 1px solid var(--border-color);
+    }
+
+    .footer-brand {
+      display: flex;
+      align-items: center;
+      gap: 0.85rem;
+    }
+
+    .footer-logo-img {
+      width: 56px;
+      height: 56px;
+      padding: 3px;
+      border: 1px solid var(--border-color);
+    }
+
+    [data-theme="dark"] .footer-logo-img {
+      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.4);
+    }
+
+    .footer-text h4 {
+      font-size: 1.1rem;
+      font-weight: 900;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+
+    .footer-text p {
+      font-size: 0.85rem;
+      color: var(--text-secondary);
+    }
+
+    .footer-contact {
+      text-align: right;
+    }
+
+    .footer-contact a {
+      font-size: 1.25rem;
+      font-weight: 900;
+      color: var(--accent-red);
+      display: block;
+    }
+
+    .footer-contact span {
+      font-size: 0.82rem;
+      color: var(--text-muted);
+    }
+
+    .footer-bottom {
+      padding-top: 1.25rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+      font-size: 0.82rem;
+      color: var(--text-muted);
+    }
+
+    /* =========================================
+       RESPONSIVE BREAKPOINTS
+       ========================================= */
+    @media (max-width: 1024px) {
+      .services-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .hero-grid {
+        grid-template-columns: 1fr;
+        gap: 2.25rem;
+      }
+
+      .hero-logo-card {
+        max-width: 440px;
+        margin: 0 auto;
+        width: 100%;
+      }
+
+      .contact-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .area-box {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+    }
+
+    @media (max-width: 768px) {
+      .nav-links {
+        display: none;
+      }
+
+      .fleet-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .form-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .header-call-btn span.call-label {
+        display: none;
+      }
+
+      .footer-inner {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+
+      .footer-contact {
+        text-align: left;
+      }
+    }
+
+    @media (max-width: 520px) {
+      .services-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .hero {
+        padding: 3rem 0;
+      }
+
+      .hero-ctas {
+        flex-direction: column;
+      }
+
+      .hero-ctas .btn-primary,
+      .hero-ctas .btn-secondary {
+        width: 100%;
+      }
+
+      .brand-wordmark .sub {
+        display: none;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- =========================================
+       STICKY HEADER
+       ========================================= -->
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="#top" class="brand-link" aria-label="Hernandez HR Home">
+        <!-- Save your JPEG logo as logo.jpg in the same folder as index.html -->
+        <img src="logo.jpg" alt="Hernandez HR Logo" class="logo-img header-logo-img" />
+        <div class="brand-wordmark">
+          <span class="top">Hernandez HR</span>
+          <span class="sub" data-i18n="header_sub">Mobile Detail & Cleaning</span>
+        </div>
+      </a>
+
+      <nav class="nav-links" aria-label="Primary Navigation">
+        <a href="#services" data-i18n="nav_services">Services</a>
+        <a href="#vehicles" data-i18n="nav_vehicles">Vehicles &amp; Fleet</a>
+        <a href="#area" data-i18n="nav_area">Service Area</a>
+        <a href="#book" data-i18n="nav_book">Text Us</a>
+      </nav>
+
+      <div class="header-controls">
+        <button id="langToggle" class="control-btn" type="button" aria-label="Switch Language">
+          <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="10"></circle>
+            <line x1="2" y1="12" x2="22" y2="12"></line>
+            <path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"></path>
+          </svg>
+          <span id="langLabel">ES</span>
+        </button>
+
+        <button id="themeToggle" class="control-btn" type="button" aria-label="Toggle Light or Dark Theme">
+          <svg id="themeIconSun" viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="display:block;">
+            <circle cx="12" cy="12" r="5"></circle>
+            <line x1="12" y1="1" x2="12" y2="3"></line>
+            <line x1="12" y1="21" x2="12" y2="23"></line>
+            <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
+            <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
+            <line x1="1" y1="12" x2="3" y2="12"></line>
+            <line x1="21" y1="12" x2="23" y2="12"></line>
+            <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
+            <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
+          </svg>
+          <svg id="themeIconMoon" viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="display:none;">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+          </svg>
+        </button>
+
+        <a href="tel:4016170448" class="header-call-btn">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"></path>
+          </svg>
+          <span class="call-label">401-617-0448</span>
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <!-- =========================================
+       HERO SECTION
+       ========================================= -->
+  <main id="top">
+    <section class="hero">
+      <div class="container hero-grid">
+        <div>
+          <div class="hero-badge">
+            <span class="dot"></span>
+            <span data-i18n="hero_badge">Serving Northern Rhode Island &amp; Eastern Massachusetts</span>
+          </div>
+
+          <h1 class="hero-title" data-i18n-html="hero_title">
+            Hernandez HR <span class="accent">Detail & Cleaning Services</span>
+          </h1>
+
+          <p class="hero-subtitle" data-i18n="hero_subtitle">
+            Hernandez HR is a premium mobile automotive detailing and commercial building cleaning service bringing shop-grade equipment, precision craftsmanship, and lasting protection straight to your home, workplace, or yard.
+          </p>
+
+          <div class="hero-pills">
+            <span class="hero-pill">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"></polyline></svg>
+              <span data-i18n="pill_all">All Makes &amp; Models</span>
+            </span>
+            <span class="hero-pill">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"></polyline></svg>
+              <span data-i18n="pill_rigs">Big Rigs</span>
+            </span>
+            <span class="hero-pill">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"></polyline></svg>
+              <span data-i18n="pill_commercial">Commercial Vehicles &amp; Fleets</span>
+            </span>
+          </div>
+
+          <div class="hero-ctas">
+            <a href="#book" class="btn-primary">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path>
+              </svg>
+              <span data-i18n="cta_text">Text for a Quote</span>
+            </a>
+            <a href="tel:4016170448" class="btn-secondary">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"></path>
+              </svg>
+              <span data-i18n="cta_call">Call 401-617-0448</span>
+            </a>
+          </div>
+        </div>
+
+        <div class="hero-logo-card">
+          <div class="hero-logo-wrap">
+            <!-- Save your JPEG logo as logo.jpg in the same folder as index.html -->
+            <img src="logo.jpg" alt="Hernandez HR Logo" class="logo-img hero-logo-img" />
+          </div>
+          <div class="hero-logo-caption">
+            <span data-i18n="logo_caption">Mobile Detailing</span>
+            <span>•</span>
+            <a href="tel:401-617-0448" class="phone">401-617-0448</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================
+         VEHICLES & FLEET HIGHLIGHT STRIP
+         ========================================= -->
+    <section id="vehicles" class="fleet-strip">
+      <div class="container">
+        <div class="fleet-grid">
+          <div class="fleet-item">
+            <div class="fleet-icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M5 17h14M6 17a2 2 0 1 1-4 0M22 17a2 2 0 1 1-4 0M4 17H2v-4l2-5h12l3 5h3v4h-2"></path>
+                <path d="M6.5 8L5 12h13l-1.5-4z"></path>
+              </svg>
+            </div>
+            <div class="fleet-info">
+              <h3 data-i18n="fleet1_title">Cars, SUVs &amp; Trucks</h3>
+              <p data-i18n="fleet1_desc">Daily drivers, family SUVs, and pickups—we service all makes and models.</p>
+            </div>
+          </div>
+
+          <div class="fleet-item">
+            <div class="fleet-icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+                <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon>
+              </svg>
+            </div>
+            <div class="fleet-info">
+              <h3 data-i18n="fleet2_title">Luxury &amp; Exotics</h3>
+              <p data-i18n="fleet2_desc">High-end paint correction, ceramic coatings, and delicate interior care.</p>
+            </div>
+          </div>
+
+          <div class="fleet-item">
+            <div class="fleet-icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="1" y="6" width="14" height="10" rx="1"></rect>
+                <path d="M15 9h4l3 3v4h-7V9z"></path>
+                <circle cx="5.5" cy="17.5" r="2"></circle>
+                <circle cx="18.5" cy="17.5" r="2"></circle>
+              </svg>
+            </div>
+            <div class="fleet-info">
+              <h3 data-i18n="fleet3_title">Commercial Building Cleaning Services</h3>
+              <p data-i18n="fleet3_desc">Offering full service cleaning for your business. All building types. After hours cleaning available.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================
+         SERVICES SECTION
+         ========================================= -->
+    <section id="services" class="section">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-eyebrow" data-i18n="services_eyebrow">What We Offer</span>
+          <h2 class="section-title" data-i18n="services_title">Full-Service Mobile Detailing</h2>
+          <p class="section-desc" data-i18n="services_desc">
+            From quick exterior refreshes to full paint restoration and heavy-duty commercial rig cleanups, we bring professional detailing directly to you.
+          </p>
+          <div class="red-divider"></div>
+        </div>
+
+        <div class="services-grid">
+          <!-- 1 -->
+          <article class="service-card">
+            <div class="service-icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M12 2.69l5.66 5.66a8 8 0 1 1-11.31 0z"></path>
+              </svg>
+            </div>
+            <h3 data-i18n="srv1_title">Exterior Wash &amp; Wax</h3>
+            <p data-i18n="srv1_desc">Foam pre-soak, gentle two-bucket hand wash, wheel &amp; tire dressing, and protective wax seal for a deep mirror shine.</p>
+          </article>
+
+          <!-- 2 -->
+          <article class="service-card">
+            <div class="service-icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="3" y="4" width="18" height="14" rx="2"></rect>
+                <line x1="7" y1="9" x2="17" y2="9"></line>
+                <line x1="7" y1="13" x2="13" y2="13"></line>
+              </svg>
+            </div>
+            <h3 data-i18n="srv2_title">Interior Deep Cleaning</h3>
+            <p data-i18n="srv2_desc">Thorough vacuuming, steam sanitization, carpet &amp; seat extraction, leather conditioning, and UV dash protection.</p>
+          </article>
+
+          <!-- 3 -->
+          <article class="service-card">
+            <div class="service-icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="12" cy="12" r="9"></circle>
+                <path d="M12 3v4M12 17v4M3 12h4M17 12h4"></path>
+              </svg>
+            </div>
+            <h3 data-i18n="srv3_title">Paint Correction &amp; Polishing</h3>
+            <p data-i18n="srv3_desc">Multi-stage machine polishing to safely remove swirl marks, light scratches, oxidation, and restore depth and clarity.</p>
+          </article>
+
+          <!-- 4 -->
+          <article class="service-card">
+            <div class="service-icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>
+              </svg>
+            </div>
+            <h3 data-i18n="srv4_title">Ceramic Coating Protection</h3>
+            <p data-i18n="srv4_desc">Long-lasting hydrophobic defense against UV rays, road salt, dirt, and chemicals with an ultra-slick glossy finish.</p>
+          </article>
+
+          <!-- 5 -->
+          <article class="service-card">
+            <div class="service-icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="12" cy="12" r="3"></circle>
+                <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"></path>
+              </svg>
+            </div>
+            <h3 data-i18n="srv5_title">Engine Bay Detailing</h3>
+            <p data-i18n="srv5_desc">Safe degreasing, careful rinsing, and non-greasy satin dressing to leave your engine bay clean and showroom ready.</p>
+          </article>
+
+          <!-- 6 -->
+          <article class="service-card">
+            <div class="service-icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="1" y="6" width="14" height="10" rx="1"></rect>
+                <path d="M15 9h4l3 3v4h-7V9z"></path>
+                <circle cx="5.5" cy="17.5" r="2"></circle>
+                <circle cx="18.5" cy="17.5" r="2"></circle>
+              </svg>
+            </div>
+            <h3 data-i18n="srv6_title">Big Rig &amp; Commercial Fleet</h3>
+            <p data-i18n="srv6_desc">Heavy-duty exterior washes, cab interior detailing, chrome polishing, and scheduled maintenance for big rigs and work vehicles.</p>
+          </article>
+
+          <!-- 7 -->
+          <article class="service-card">
+            <div class="service-icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="12" cy="12" r="5"></circle>
+                <line x1="12" y1="1" x2="12" y2="3"></line>
+                <line x1="12" y1="21" x2="12" y2="23"></line>
+                <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
+                <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
+                <line x1="1" y1="12" x2="3" y2="12"></line>
+                <line x1="21" y1="12" x2="23" y2="12"></line>
+              </svg>
+            </div>
+            <h3 data-i18n="srv7_title">Headlight Restoration</h3>
+            <p data-i18n="srv7_desc">Wet-sanding, compounding, and UV sealing to clear foggy, yellowed lenses and restore crisp night visibility.</p>
+          </article>
+
+          <!-- 8 -->
+          <article class="service-card">
+            <div class="service-icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M9.59 4.59A2 2 0 1 1 11 8H2m10.59 11.41A2 2 0 1 0 14 16H2m15.73-8.27A2.5 2.5 0 1 1 19.5 12H2"></path>
+              </svg>
+            </div>
+            <h3 data-i18n="srv8_title">Odor Elimination &amp; Sanitization</h3>
+            <p data-i18n="srv8_desc">Deep cabin odor neutralization for smoke, pets, and spills, leaving your vehicle fresh, clean, and sanitized.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================
+         SERVICE AREA BANNER
+         ========================================= -->
+    <section id="area" class="area-banner">
+      <div class="container">
+        <div class="area-box">
+          <div class="area-content">
+            <h2 data-i18n="area_title">We Come Directly To You</h2>
+            <p data-i18n="area_desc">
+              No drop-offs or waiting rooms required. Our fully equipped mobile detailing unit proudly serves both Northern Rhode Island and Eastern Massachusetts—at your driveway, office, or commercial lot.
+            </p>
+          </div>
+          <div class="area-badge-group">
+            <span class="area-tag" data-i18n="area_ri">Northern Rhode Island</span>
+            <span class="area-tag" data-i18n="area_ma">Eastern Massachusetts</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================
+         BOOK / TEXT US FORM SECTION
+         ========================================= -->
+    <section id="book" class="section">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-eyebrow" data-i18n="book_eyebrow">Fast &amp; Direct</span>
+          <h2 class="section-title" data-i18n="book_title">Book or Text Us For a Quote</h2>
+          <p class="section-desc" data-i18n="book_desc">
+            Fill out your vehicle details below and tap send—it opens a pre-filled text message directly on your phone to 401-617-0448.
+          </p>
+          <div class="red-divider"></div>
+        </div>
+
+        <div class="contact-grid">
+          <div class="contact-info-card">
+            <h3 data-i18n="direct_title">Direct Contact</h3>
+            <p data-i18n="direct_desc">Prefer to call or text right away? Reach Hernandez HR directly for fast scheduling and free estimates.</p>
+
+            <div class="direct-action-box">
+              <div class="direct-label" data-i18n="direct_phone_label">Call or Text</div>
+              <a href="tel:4016170448" class="direct-phone">401-617-0448</a>
+              <div class="direct-btns">
+                <a href="tel:4016170448" class="btn-primary">
+                  <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"></path></svg>
+                  <span data-i18n="direct_call_btn">Call Now</span>
+                </a>
+                <a href="sms:4016170448" class="btn-secondary">
+                  <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path></svg>
+                  <span data-i18n="direct_sms_btn">Open Blank Text</span>
+                </a>
+              </div>
+            </div>
+
+            <ul class="note-list">
+              <li>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"></polyline></svg>
+                <span data-i18n="note_1">All makes &amp; models of cars, SUVs &amp; trucks</span>
+              </li>
+              <li>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"></polyline></svg>
+                <span data-i18n="note_2">Big rigs &amp; commercial vehicles welcome</span>
+              </li>
+              <li>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"></polyline></svg>
+                <span data-i18n="note_3">Serving Northern Rhode Island &amp; Eastern Massachusetts</span>
+              </li>
+            </ul>
+          </div>
+
+          <div class="form-card">
+            <form id="quoteForm">
+              <div class="form-grid">
+                <div class="form-group">
+                  <label for="customerName" data-i18n="lbl_name">Your Name</label>
+                  <input type="text" id="customerName" class="form-control" required placeholder="John Doe" data-i18n-placeholder="ph_name" />
+                </div>
+
+                <div class="form-group">
+                  <label for="serviceArea" data-i18n="lbl_area">Preferred Area</label>
+                  <select id="serviceArea" class="form-control" required>
+                    <option value="Northern Rhode Island" data-i18n="opt_ri">Northern Rhode Island</option>
+                    <option value="Eastern Massachusetts" data-i18n="opt_ma">Eastern Massachusetts</option>
+                  </select>
+                </div>
+
+                <div class="form-group full">
+                  <label for="vehicleInfo" data-i18n="lbl_vehicle">Vehicle Year/ Make/ Model -OR- Commercial Cleaning Location</label>
+                  <input type="text" id="vehicleInfo" class="form-control" required placeholder="e.g. 2022 BMW X5, Ford F-150, Freightliner Big Rig, Work Van" data-i18n-placeholder="ph_vehicle" />
+                </div>
+
+                <div class="form-group full">
+                  <label for="desiredService" data-i18n="lbl_service">Desired Service</label>
+                  <select id="desiredService" class="form-control" required>
+                    <option value="Exterior Wash & Wax" data-i18n="srv1_title">Exterior Wash &amp; Wax</option>
+                    <option value="Interior Deep Cleaning" data-i18n="srv2_title">Interior Deep Cleaning</option>
+                    <option value="Full Detail (Interior & Exterior)" data-i18n="opt_full">Full Detail (Interior &amp; Exterior)</option>
+                    <option value="Paint Correction & Polishing" data-i18n="srv3_title">Paint Correction &amp; Polishing</option>
+                    <option value="Ceramic Coating Protection" data-i18n="srv4_title">Ceramic Coating Protection</option>
+                    <option value="Engine Bay Detailing" data-i18n="srv5_title">Engine Bay Detailing</option>
+                    <option value="Big Rig & Commercial Fleet" data-i18n="srv6_title">Big Rig &amp; Commercial Fleet</option>
+                    <option value="Headlight Restoration" data-i18n="srv7_title">Headlight Restoration</option>
+                    <option value="Odor Elimination & Sanitization" data-i18n="srv8_title">Odor Elimination &amp; Sanitization</option>
+                  </select>
+                </div>
+
+                <div class="form-group full">
+                  <label for="details" data-i18n="lbl_details">Additional Details / Message</label>
+                  <textarea id="details" class="form-control" placeholder="Share preferred day/time, vehicle condition, or any special requests..." data-i18n-placeholder="ph_details"></textarea>
+                </div>
+              </div>
+
+              <div class="form-actions">
+                <button type="submit" class="btn-primary">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M22 2L11 13"></path><polygon points="22 2 15 22 11 13 2 9 22 2"></polygon></svg>
+                  <span data-i18n="btn_submit">Prepare Text Message</span>
+                </button>
+                <a href="tel:4016170448" class="btn-secondary" data-i18n="btn_call_alt">Or Call 401-617-0448</a>
+              </div>
+
+              <p class="form-hint" data-i18n="form_hint">
+                Clicking "Prepare Text Message" opens your phone's native SMS app ready to send to 401-617-0448.
+              </p>
+
+              <div id="smsPreview" class="sms-preview" aria-live="polite">
+                <strong data-i18n="preview_title">Ready to send! Your text message:</strong>
+                <pre id="smsPreviewText"></pre>
+                <a id="smsFallbackLink" href="sms:4016170448" class="btn-primary" style="padding:0.65rem 1.2rem; font-size:0.82rem;" data-i18n="preview_open">Open in Messages App</a>
+              </div>
+            </form>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- =========================================
+       FOOTER
+       ========================================= -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-inner">
+        <div class="footer-brand">
+          <!-- Save your JPEG logo as logo.jpg in the same folder as index.html -->
+          <img src="logo.jpg" alt="Hernandez HR Logo" class="logo-img footer-logo-img" />
+          <div class="footer-text">
+            <h4>Hernandez HR</h4>
+            <p data-i18n="footer_area">Mobile Automotive &amp; Commercial Detailing • Northern Rhode Island &amp; Eastern Massachusetts</p>
+          </div>
+        </div>
+
+        <div class="footer-contact">
+          <a href="tel:4016170448">401-617-0448</a>
+          <span data-i18n="footer_vehicles">All Makes &amp; Models • Big Rigs • Commercial Vehicles</span>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <span data-i18n="footer_copy">© 2026 Hernandez HR. All rights reserved.</span>
+        <span data-i18n="footer_tagline">Precision Mobile Detailing</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- =========================================
+       INLINE JAVASCRIPT (THEME, I18N, SMS FORM)
+       ========================================= -->
+  <script>
+    (function () {
+      const translations = {
+        en: {
+          header_sub: "Mobile Detailing",
+          nav_services: "Services",
+          nav_vehicles: "Vehicles & Fleet",
+          nav_area: "Service Area",
+          nav_book: "Text Us",
+          hero_badge: "Serving Northern Rhode Island & Eastern Massachusetts",
+          hero_title: 'Hernandez HR <span class="accent">Automotive Detailing</span>',
+          hero_subtitle: "Hernandez HR is a premium mobile automotive detailing service bringing shop-grade equipment, precision craftsmanship, and lasting protection straight to your home, workplace, or yard.",
+          pill_all: "All Makes & Models",
+          pill_rigs: "Big Rigs",
+          pill_commercial: "Commercial Vehicles & Fleets",
+          cta_text: "Text for a Quote",
+          cta_call: "Call 401-617-0448",
+          logo_caption: "Mobile Detailing",
+          fleet1_title: "Cars, SUVs & Trucks",
+          fleet1_desc: "Daily drivers, family SUVs, and pickups—we service all makes and models.",
+          fleet2_title: "Luxury & Exotics",
+          fleet2_desc: "High-end paint correction, ceramic coatings, and delicate interior care.",
+          fleet3_title: "Commercial Building Cleaning Services",
+          fleet3_desc: "Offering full service cleaning for your business. All building types. After hours cleaning available.",
+          services_eyebrow: "What We Offer",
+          services_title: "Full-Service Mobile Detailing",
+          services_desc: "From quick exterior refreshes to full paint restoration and heavy-duty commercial rig cleanups, we bring professional detailing directly to you.",
+          srv1_title: "Exterior Wash & Wax",
+          srv1_desc: "Foam pre-soak, gentle two-bucket hand wash, wheel & tire dressing, and protective wax seal for a deep mirror shine.",
+          srv2_title: "Interior Deep Cleaning",
+          srv2_desc: "Thorough vacuuming, steam sanitization, carpet & seat extraction, leather conditioning, and UV dash protection.",
+          srv3_title: "Paint Correction & Polishing",
+          srv3_desc: "Multi-stage machine polishing to safely remove swirl marks, light scratches, oxidation, and restore depth and clarity.",
+          srv4_title: "Ceramic Coating Protection",
+          srv4_desc: "Long-lasting hydrophobic defense against UV rays, road salt, dirt, and chemicals with an ultra-slick glossy finish.",
+          srv5_title: "Engine Bay Detailing",
+          srv5_desc: "Safe degreasing, careful rinsing, and non-greasy satin dressing to leave your engine bay clean and showroom ready.",
+          srv6_title: "Big Rig & Commercial Fleet",
+          srv6_desc: "Heavy-duty exterior washes, cab interior detailing, chrome polishing, and scheduled maintenance for big rigs and work vehicles.",
+          srv7_title: "Headlight Restoration",
+          srv7_desc: "Wet-sanding, compounding, and UV sealing to clear foggy, yellowed lenses and restore crisp night visibility.",
+          srv8_title: "Odor Elimination & Sanitization",
+          srv8_desc: "Deep cabin odor neutralization for smoke, pets, and spills, leaving your vehicle fresh, clean, and sanitized.",
+          area_title: "We Come Directly To You",
+          area_desc: "No drop-offs or waiting rooms required. Our fully equipped mobile detailing unit proudly serves both Northern Rhode Island and Eastern Massachusetts—at your driveway, office, or commercial lot.",
+          area_ri: "Northern Rhode Island",
+          area_ma: "Eastern Massachusetts",
+          book_eyebrow: "Fast & Direct",
+          book_title: "Book or Text Us For a Quote",
+          book_desc: "Fill out your vehicle details below and tap send—it opens a pre-filled text message directly on your phone to 401-617-0448.",
+          direct_title: "Direct Contact",
+          direct_desc: "Prefer to call or text right away? Reach Hernandez HR directly for fast scheduling and free estimates.",
+          direct_phone_label: "Call or Text",
+          direct_call_btn: "Call Now",
+          direct_sms_btn: "Open Blank Text",
+          note_1: "All makes & models of cars, SUVs & trucks",
+          note_2: "Big rigs & commercial vehicles welcome",
+          note_3: "Serving Northern Rhode Island & Eastern Massachusetts",
+          lbl_name: "Your Name",
+          ph_name: "John Doe",
+          lbl_area: "Preferred Area",
+          opt_ri: "Northern Rhode Island",
+          opt_ma: "Eastern Massachusetts",
+          lbl_vehicle: "Vehicle Type / Year / Make / Model",
+          ph_vehicle: "e.g. 2022 BMW X5, Ford F-150, Freightliner Big Rig, Work Van",
+          lbl_service: "Desired Service",
+          opt_full: "Full Detail (Interior & Exterior)",
+          lbl_details: "Additional Details / Message",
+          ph_details: "Share preferred day/time, vehicle condition, or any special requests...",
+          btn_submit: "Prepare Text Message",
+          btn_call_alt: "Or Call 401-617-0448",
+          form_hint: 'Clicking "Prepare Text Message" opens your phone\'s native SMS app ready to send to 401-617-0448.',
+          preview_title: "Ready to send! Your text message:",
+          preview_open: "Open in Messages App",
+          footer_area: "Mobile Automotive & Commercial Detailing • Northern Rhode Island & Eastern Massachusetts",
+          footer_vehicles: "All Makes & Models • Big Rigs • Commercial Vehicles",
+          footer_copy: "© 2026 Hernandez HR. All rights reserved.",
+          footer_tagline: "Precision Mobile Detailing"
+        },
+        es: {
+          header_sub: "Detallado Móvil",
+          nav_services: "Servicios",
+          nav_vehicles: "Vehículos y Flotas",
+          nav_area: "Área de Servicio",
+          nav_book: "Envíanos un Texto",
+          hero_badge: "Sirviendo el norte de Rhode Island y el este de Massachusetts",
+          hero_title: 'Acabado de Exhibición, <span class="accent">Directo</span> a tu Puerta',
+          hero_subtitle: "Hernandez HR es un servicio móvil de detallado automotriz de alta gama que lleva equipo profesional, precisión artesanal y protección duradera directamente a tu casa, trabajo o patio.",
+          pill_all: "Todas las Marcas y Modelos",
+          pill_rigs: "Camiones Grandes (Big Rigs)",
+          pill_commercial: "Vehículos Comerciales y Flotas",
+          cta_text: "Texto para Cotización",
+          cta_call: "Llamar 401-617-0448",
+          logo_caption: "Detallado Móvil",
+          fleet1_title: "Autos, SUVs y Camionetas",
+          fleet1_desc: "Vehículos diarios, SUVs familiares y pickups: trabajamos todas las marcas y modelos.",
+          fleet2_title: "Lujo y Exóticos",
+          fleet2_desc: "Corrección de pintura de alto nivel, recubrimiento cerámico y cuidado interior delicado.",
+          fleet3_title: "Big Rigs y Comerciales",
+          fleet3_desc: "Camiones pesados, cabinas, furgonetas de trabajo y flotas comerciales completas.",
+          services_eyebrow: "Lo Que Ofrecemos",
+          services_title: "Detallado Móvil Completo",
+          services_desc: "Desde lavados exteriores rápidos hasta restauración de pintura y limpieza pesada para flotas comerciales, llevamos el taller directamente a ti.",
+          srv1_title: "Lavado Exterior y Encerado",
+          srv1_desc: "Pre-lavado con espuma, lavado a mano suave, brillo para llantas y sellado con cera protectora para un acabado espejo.",
+          srv2_title: "Limpieza Profunda Interior",
+          srv2_desc: "Aspirado completo, desinfección a vapor, extracción de alfombras y asientos, acondicionamiento de cuero y protección UV.",
+          srv3_title: "Corrección de Pintura y Pulido",
+          srv3_desc: "Pulido a máquina en múltiples etapas para eliminar marcas de remolino, rayones ligeros y oxidación.",
+          srv4_title: "Protección con Recubrimiento Cerámico",
+          srv4_desc: "Defensa hidrofóbica duradera contra rayos UV, sal, suciedad y químicos con un brillo intenso.",
+          srv5_title: "Detallado de Motor",
+          srv5_desc: "Desengrasado seguro, enjuague cuidadoso y acondicionador satinado no graso para un compartimiento de motor impecable.",
+          srv6_title: "Big Rigs y Flotas Comerciales",
+          srv6_desc: "Lavados exteriores de trabajo pesado, detallado de cabinas, pulido de cromo y mantenimiento para flotas comerciales.",
+          srv7_title: "Restauración de Faros",
+          srv7_desc: "Lijado, pulido y sellado UV para eliminar el aspecto opaco o amarillento y mejorar la visibilidad nocturna.",
+          srv8_title: "Eliminación de Olores y Sanitización",
+          srv8_desc: "Neutralización profunda de olores de humo, mascotas y derrames, dejando tu vehículo fresco y sanitizado.",
+          area_title: "Vamos Directamente a Ti",
+          area_desc: "Sin salas de espera ni traslados. Nuestra unidad móvil totalmente equipada sirve con orgullo el norte de Rhode Island y el este de Massachusetts, en tu hogar, oficina o lote comercial.",
+          area_ri: "El norte de Rhode Island",
+          area_ma: "El este de Massachusetts",
+          book_eyebrow: "Rápido y Directo",
+          book_title: "Reserva o Envíanos un Texto",
+          book_desc: "Completa los datos de tu vehículo abajo y presiona enviar: se abrirá un mensaje de texto preparado directamente en tu teléfono al 401-617-0448.",
+          direct_title: "Contacto Directo",
+          direct_desc: "¿Prefieres llamar o escribir de inmediato? Comunícate directamente con Hernandez HR para programar rápido y obtener un presupuesto gratis.",
+          direct_phone_label: "Llama o Envía Texto",
+          direct_call_btn: "Llamar Ahora",
+          direct_sms_btn: "Abrir Texto en Blanco",
+          note_1: "Todas las marcas y modelos de autos, SUVs y camionetas",
+          note_2: "Camiones grandes (big rigs) y vehículos comerciales",
+          note_3: "Sirviendo el norte de Rhode Island y el este de Massachusetts",
+          lbl_name: "Tu Nombre",
+          ph_name: "Juan Pérez",
+          lbl_area: "Área Preferida",
+          opt_ri: "El norte de Rhode Island",
+          opt_ma: "El este de Massachusetts",
+          lbl_vehicle: "Tipo de Vehículo / Año / Marca / Modelo",
+          ph_vehicle: "ej. 2022 BMW X5, Ford F-150, Camión Freightliner, Van de trabajo",
+          lbl_service: "Servicio Deseado",
+          opt_full: "Detallado Completo (Interior y Exterior)",
+          lbl_details: "Detalles Adicionales / Mensaje",
+          ph_details: "Comparte el día/hora preferido, estado del vehículo o solicitudes especiales...",
+          btn_submit: "Preparar Mensaje de Texto",
+          btn_call_alt: "O Llama al 401-617-0448",
+          form_hint: 'Al hacer clic en "Preparar Mensaje de Texto" se abrirá la app de mensajes de tu teléfono lista para enviar al 401-617-0448.',
+          preview_title: "¡Listo para enviar! Tu mensaje de texto:",
+          preview_open: "Abrir en App de Mensajes",
+          footer_area: "Detallado Automotriz y Comercial Móvil • El norte de Rhode Island y el este de Massachusetts",
+          footer_vehicles: "Todas las Marcas y Modelos • Big Rigs • Vehículos Comerciales",
+          footer_copy: "© 2026 Hernandez HR. Todos los derechos reservados.",
+          footer_tagline: "Detallado Móvil de Precisión"
+        }
+      };
+
+      let currentLang = "en";
+
+      // Theme Toggle Logic
+      const htmlEl = document.documentElement;
+      const themeToggle = document.getElementById("themeToggle");
+      const iconSun = document.getElementById("themeIconSun");
+      const iconMoon = document.getElementById("themeIconMoon");
+
+      function updateThemeIcons(theme) {
+        if (theme === "dark") {
+          iconSun.style.display = "block";
+          iconMoon.style.display = "none";
+          themeToggle.setAttribute("aria-label", "Switch to Light Mode");
+        } else {
+          iconSun.style.display = "none";
+          iconMoon.style.display = "block";
+          themeToggle.setAttribute("aria-label", "Switch to Dark Mode");
+        }
+      }
+
+      // Initialize default theme from localStorage or fallback to 'dark'
+      const savedTheme = localStorage.getItem("theme") || "dark";
+      htmlEl.setAttribute("data-theme", savedTheme);
+      updateThemeIcons(savedTheme);
+
+      themeToggle.addEventListener("click", function () {
+        const nextTheme = htmlEl.getAttribute("data-theme") === "dark" ? "light" : "dark";
+        htmlEl.setAttribute("data-theme", nextTheme);
+        localStorage.setItem("theme", nextTheme);
+        updateThemeIcons(nextTheme);
+      });
+
+      // Language Toggle Logic
+      const langToggle = document.getElementById("langToggle");
+      const langLabel = document.getElementById("langLabel");
+
+      function applyLanguage(lang) {
+        currentLang = lang;
+        htmlEl.setAttribute("lang", lang);
+        langLabel.textContent = lang === "en" ? "ES" : "EN";
+
+        document.querySelectorAll("[data-i18n]").forEach(function (el) {
+          const key = el.getAttribute("data-i18n");
+          if (translations[lang][key] !== undefined) {
+            el.textContent = translations[lang][key];
+          }
+        });
+
+        document.querySelectorAll("[data-i18n-html]").forEach(function (el) {
+          const key = el.getAttribute("data-i18n-html");
+          if (translations[lang][key] !== undefined) {
+            el.innerHTML = translations[lang][key];
+          }
+        });
+
+        document.querySelectorAll("[data-i18n-placeholder]").forEach(function (el) {
+          const key = el.getAttribute("data-i18n-placeholder");
+          if (translations[lang][key] !== undefined) {
+            el.setAttribute("placeholder", translations[lang][key]);
+          }
+        });
+      }
+
+      langToggle.addEventListener("click", function () {
+        applyLanguage(currentLang === "en" ? "es" : "en");
+      });
+
+      // SMS Prepared Message Form Logic
+      const quoteForm = document.getElementById("quoteForm");
+      const smsPreview = document.getElementById("smsPreview");
+      const smsPreviewText = document.getElementById("smsPreviewText");
+      const smsFallbackLink = document.getElementById("smsFallbackLink");
+
+      quoteForm.addEventListener("submit", function (e) {
+        e.preventDefault();
+
+        const name = document.getElementById("customerName").value.trim();
+        const area = document.getElementById("serviceArea").value;
+        const vehicle = document.getElementById("vehicleInfo").value.trim();
+        const service = document.getElementById("desiredService").value;
+        const details = document.getElementById("details").value.trim();
+
+        let message = "";
+        if (currentLang === "es") {
+          message =
+            "Hola Hernandez HR, me gustaría pedir una cotización de detallado móvil.\n" +
+            "Nombre: " + name + "\n" +
+            "Vehículo: " + vehicle + "\n" +
+            "Servicio: " + service + "\n" +
+            "Área: " + area +
+            (details ? "\nDetalles: " + details : "");
+        } else {
+          message =
+            "Hi Hernandez HR, I'd like a quote for mobile detailing.\n" +
+            "Name: " + name + "\n" +
+            "Vehicle: " + vehicle + "\n" +
+            "Service: " + service + "\n" +
+            "Area: " + area +
+            (details ? "\nDetails: " + details : "");
+        }
+
+        const smsHref = "sms:4016170448?body=" + encodeURIComponent(message);
+
+        smsPreviewText.textContent = message;
+        smsFallbackLink.setAttribute("href", smsHref);
+        smsPreview.classList.add("visible");
+
+        // Trigger native SMS app link directly
+        window.location.href = smsHref;
+      });
+    })();
+  </script>
+</body>
+</html>
